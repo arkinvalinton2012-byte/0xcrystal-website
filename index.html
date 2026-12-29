@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>0x crystal — Minecraft Crystal PvP Course</title>
+  <meta
+    name="description"
+    content="A minimalist, frame-by-frame Minecraft Crystal PvP course by 0x. Learn hit-crystaling, double-pops, safe anchoring, movement, and ping adaptation."
+  />
+  <meta name="theme-color" content="#6d28d9" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Header -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="0x crystal home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 28 28" width="24" height="24" fill="none">
+            <path d="M14 2L25 14L14 26L3 14L14 2Z" stroke="currentColor" stroke-width="2" />
+            <path d="M14 7.5L19.5 14L14 20.5L8.5 14L14 7.5Z" fill="currentColor" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-tag">0x</span>
+          <span class="brand-name">crystal</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a href="#drills" class="nav-link">Combo Lab</a></li>
+          <li><a href="#curriculum" class="nav-link">Curriculum</a></li>
+          <li><a href="#about" class="nav-link">0x</a></li>
+          <li><a href="#pricing" class="nav-link">Pricing</a></li>
+          <li><a href="#faq" class="nav-link">FAQ</a></li>
+        </ul>
+        <button
+          type="button"
+          class="btn btn-primary btn-sm nav-cta"
+          data-open-modal
+          data-plan="pro"
+        >
+          Enroll
+        </button>
+      </nav>
+
+      <button
+        type="button"
+        class="menu-toggle"
+        id="menu-toggle"
+        aria-expanded="false"
+        aria-controls="site-nav"
+        aria-label="Toggle navigation menu"
+      >
+        <span class="menu-bar"></span>
+        <span class="menu-bar"></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="hero-grid-bg" aria-hidden="true"></div>
+      <div class="container hero-layout">
+        <div class="hero-content">
+          <div class="hud-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>SEASON 04 // JAVA 1.20–1.21.X</span>
+          </div>
+
+          <h1 id="hero-title" class="hero-title">
+            Hit crystals <span class="text-purple">cleaner</span>.<br />
+            Win every trade.
+          </h1>
+
+          <p class="hero-subtitle">
+            A minimalist, frame-by-frame Minecraft Crystal PvP course by <strong>0x</strong>.
+            Built to turn messy panic swaps into repeatable mechanics, safe anchors, and sharp fight reads.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#pricing" class="btn btn-primary">
+              <span>Get the Course</span>
+              <svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true">
+                <path d="M4 10H16M16 10L11 5M16 10L11 15" stroke="currentColor" stroke-width="2" stroke-linecap="square" />
+              </svg>
+            </a>
+            <a href="#curriculum" class="btn btn-secondary">View Curriculum</a>
+          </div>
+
+          <dl class="hero-stats" aria-label="Course overview">
+            <div class="stat-item">
+              <dt class="stat-label">Modules</dt>
+              <dd class="stat-value">06</dd>
+            </div>
+            <div class="stat-item">
+              <dt class="stat-label">Video Lessons</dt>
+              <dd class="stat-value">42</dd>
+            </div>
+            <div class="stat-item">
+              <dt class="stat-label">Drills Included</dt>
+              <dd class="stat-value">18</dd>
+            </div>
+            <div class="stat-item">
+              <dt class="stat-label">Access</dt>
+              <dd class="stat-value">Lifetime</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="hero-visual">
+          <div class="crystal-stage">
+            <span class="bracket bracket-tl" aria-hidden="true"></span>
+            <span class="bracket bracket-tr" aria-hidden="true"></span>
+            <span class="bracket bracket-bl" aria-hidden="true"></span>
+            <span class="bracket bracket-br" aria-hidden="true"></span>
+
+            <div class="hud-readout hud-readout-top" aria-hidden="true">
+              <span>OBJ // END_CRYSTAL</span>
+              <span>PWR 12.0</span>
+            </div>
+
+            <img
+              src="assets/hero-crystal.jpg"
+              alt="Minimalist glowing purple Minecraft End Crystal hovering above a white and obsidian plinth"
+              class="hero-crystal-img"
+              width="768"
+              height="768"
+              fetchpriority="high"
+            />
+
+            <div class="hud-readout hud-readout-bottom" aria-hidden="true">
+              <span>SYS: READY</span>
+              <span>0x.COURSE</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Skills Strip -->
+    <section class="skills-strip" aria-label="Core topics covered">
+      <div class="container">
+        <ul class="skills-list">
+          <li class="skill-chip">
+            <svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true">
+              <path d="M10 2L17 10L10 18L3 10L10 2Z" stroke="currentColor" stroke-width="1.75" />
+            </svg>
+            <span>Hit-Crystaling</span>
+          </li>
+          <li class="skill-chip">
+            <svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true">
+              <path d="M4 10H16M10 4V16" stroke="currentColor" stroke-width="1.75" />
+            </svg>
+            <span>Double-Pop Combos</span>
+          </li>
+          <li class="skill-chip">
+            <svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true">
+              <rect x="4" y="4" width="12" height="12" stroke="currentColor" stroke-width="1.75" />
+              <circle cx="10" cy="10" r="2.2" fill="currentColor" />
+            </svg>
+            <span>Safe Anchoring</span>
+          </li>
+          <li class="skill-chip">
+            <svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true">
+              <path d="M3 13L8 7L12 11L17 5" stroke="currentColor" stroke-width="1.75" />
+            </svg>
+            <span>Knockback &amp; Strafe</span>
+          </li>
+          <li class="skill-chip">
+            <svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true">
+              <path d="M10 3L16 6V11C16 14.5 13.4 16.9 10 18C6.6 16.9 4 14.5 4 11V6L10 3Z" stroke="currentColor" stroke-width="1.75" />
+            </svg>
+            <span>Re-Totem Speed</span>
+          </li>
+          <li class="skill-chip">
+            <svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true">
+              <path d="M3 10C5.5 6 14.5 6 17 10C14.5 14 5.5 14 3 10Z" stroke="currentColor" stroke-width="1.75" />
+              <circle cx="10" cy="10" r="2" fill="currentColor" />
+            </svg>
+            <span>Micro-Reads</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Arena Showcase + Interactive Combo Lab -->
+    <section class="section drills-section" id="drills" aria-labelledby="drills-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">01 // INTERACTIVE PREVIEW</span>
+          <h2 id="drills-title" class="section-title">The Combo &amp; Timing Lab</h2>
+          <p class="section-desc">
+            Every sequence inside the course is broken down into hotbar slots, ticks, and ping-specific spacing.
+            Step through four core lines below.
+          </p>
+        </div>
+
+        <div class="drills-grid">
+          <!-- Arena Visual Viewport -->
+          <figure class="arena-frame reveal">
+            <div class="viewport-bar">
+              <span class="viewport-dot" aria-hidden="true"></span>
+              <span class="viewport-label">ARENA.VIEW // OBBI_CRYSTAL_NODE</span>
+              <span class="viewport-meta">60 FPS</span>
+            </div>
+            <div class="arena-img-wrap">
+              <img
+                src="assets/arena-preview.jpg"
+                alt="Minimalist isometric voxel arena platform with obsidian blocks and a glowing purple End Crystal burst"
+                class="arena-img"
+                width="1280"
+                height="720"
+                loading="lazy"
+              />
+            </div>
+            <figcaption class="arena-caption">
+              <span>Clean geometry beats cluttered overlays. Every lesson highlights blast radius, feet-vs-head angle, and safe cover.</span>
+            </figcaption>
+          </figure>
+
+          <!-- Interactive Lab Panel -->
+          <div class="lab-panel reveal" aria-label="Interactive Crystal PvP Combo Lab">
+            <div class="lab-controls-top">
+              <div class="combo-tabs" role="tablist" aria-label="Select crystal combo">
+                <button type="button" class="combo-tab is-active" role="tab" aria-selected="true" data-combo="hit">
+                  Hit-Crystal
+                </button>
+                <button type="button" class="combo-tab" role="tab" aria-selected="false" data-combo="dtap">
+                  Double-Pop
+                </button>
+                <button type="button" class="combo-tab" role="tab" aria-selected="false" data-combo="anchor">
+                  Anchor Chain
+                </button>
+                <button type="button" class="combo-tab" role="tab" aria-selected="false" data-combo="pearl">
+                  Pearl Catch
+                </button>
+              </div>
+            </div>
+
+            <div class="lab-meta-row">
+              <div class="lab-badges">
+                <span class="mono-badge" id="combo-difficulty">LVL: CORE</span>
+                <span class="mono-badge mono-badge-outline" id="combo-ticks">~9 TICKS</span>
+              </div>
+              <div class="ping-switch" role="group" aria-label="Ping window">
+                <button type="button" class="ping-btn is-active" data-ping="low" aria-pressed="true">&lt;40ms</button>
+                <button type="button" class="ping-btn" data-ping="mid" aria-pressed="false">40–90</button>
+                <button type="button" class="ping-btn" data-ping="high" aria-pressed="false">90ms+</button>
+              </div>
+            </div>
+
+            <p class="lab-summary" id="combo-summary"></p>
+
+            <ol class="sequence-list" id="sequence-list" aria-live="polite"></ol>
+
+            <div class="lab-progress-track" aria-hidden="true">
+              <div class="lab-progress-fill" id="lab-progress-fill"></div>
+            </div>
+
+            <div class="lab-footer">
+              <p class="ping-note" id="ping-note"></p>
+              <button type="button" class="btn btn-primary btn-sm" id="play-sequence-btn">
+                <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true">
+                  <path d="M4 2.5L13 8L4 13.5V2.5Z" />
+                </svg>
+                <span>Play Sequence</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Curriculum -->
+    <section class="section curriculum-section" id="curriculum" aria-labelledby="curriculum-title">
+      <div class="container">
+        <div class="section-head section-head-row">
+          <div>
+            <span class="section-kicker">02 // CURRICULUM</span>
+            <h2 id="curriculum-title" class="section-title">Six focused modules.<br />Zero filler.</h2>
+          </div>
+
+          <div class="filter-bar" role="group" aria-label="Filter curriculum modules">
+            <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="filter-btn" data-filter="mechanics" aria-pressed="false">Mechanics</button>
+            <button type="button" class="filter-btn" data-filter="combos" aria-pressed="false">Combos</button>
+            <button type="button" class="filter-btn" data-filter="sense" aria-pressed="false">Game Sense</button>
+          </div>
+        </div>
+
+        <div class="module-grid" id="module-grid">
+          <!-- Module 01 -->
+          <article class="module-card reveal" data-category="mechanics">
+            <div class="module-top">
+              <span class="module-index">MOD 01</span>
+              <span class="module-tag">Mechanics</span>
+            </div>
+            <h3 class="module-title">Settings, Keys &amp; Clean HUD</h3>
+            <p class="module-desc">
+              Build a hotbar layout your left hand never fumbles, dial in mouse sensitivity, and keep your screen clean for fast reads.
+            </p>
+            <div class="module-meta">
+              <span>6 Lessons</span>
+              <span class="meta-sep">•</span>
+              <span>34 min</span>
+            </div>
+            <button
+              type="button"
+              class="module-toggle"
+              aria-expanded="false"
+              aria-controls="mod-01-lessons"
+            >
+              <span>Inspect lessons</span>
+              <span class="toggle-icon" aria-hidden="true">+</span>
+            </button>
+            <ul class="lesson-list" id="mod-01-lessons" hidden>
+              <li>Optimal 9-slot crystal hotbar &amp; thumb binds</li>
+              <li>DPI, sensitivity, and crosshair discipline</li>
+              <li>Vanilla-legal performance mods &amp; clarity setup</li>
+              <li>Totem off-hand swap &amp; inventory muscle memory</li>
+            </ul>
+          </article>
+
+          <!-- Module 02 -->
+          <article class="module-card reveal" data-category="mechanics">
+            <div class="module-top">
+              <span class="module-index">MOD 02</span>
+              <span class="module-tag">Mechanics</span>
+            </div>
+            <h3 class="module-title">Movement &amp; Blast Spacing</h3>
+            <p class="module-desc">
+              Stop taking equal damage. Control knockback, feet elevation, and cover angles so every explosion favors you.
+            </p>
+            <div class="module-meta">
+              <span>7 Lessons</span>
+              <span class="meta-sep">•</span>
+              <span>48 min</span>
+            </div>
+            <button
+              type="button"
+              class="module-toggle"
+              aria-expanded="false"
+              aria-controls="mod-02-lessons"
+            >
+              <span>Inspect lessons</span>
+              <span class="toggle-icon" aria-hidden="true">+</span>
+            </button>
+            <ul class="lesson-list" id="mod-02-lessons" hidden>
+              <li>W-tap timing, sprint resets, and angled strafes</li>
+              <li>Using half-blocks &amp; obsidian lips to halve blast dmg</li>
+              <li>Jump-reset fundamentals vs aggressive rushers</li>
+              <li>Safe pearl angles to reset tempo without getting caught</li>
+            </ul>
+          </article>
+
+          <!-- Module 03 -->
+          <article class="module-card reveal" data-category="combos">
+            <div class="module-top">
+              <span class="module-index">MOD 03</span>
+              <span class="module-tag">Combos</span>
+            </div>
+            <h3 class="module-title">Core Crystal &amp; Hit-Crystaling</h3>
+            <p class="module-desc">
+              Master fast obby placement, upward knockback crystal lines, and crisp right-click/left-click rhythm without macro crutches.
+            </p>
+            <div class="module-meta">
+              <span>8 Lessons</span>
+              <span class="meta-sep">•</span>
+              <span>62 min</span>
+            </div>
+            <button
+              type="button"
+              class="module-toggle"
+              aria-expanded="false"
+              aria-controls="mod-03-lessons"
+            >
+              <span>Inspect lessons</span>
+              <span class="toggle-icon" aria-hidden="true">+</span>
+            </button>
+            <ul class="lesson-list" id="mod-03-lessons" hidden>
+              <li>Sword knock-up into immediate obby-crystal chain</li>
+              <li>Foot-place vs face-place damage math</li>
+              <li>Preventing self-pops during tight corner trades</li>
+              <li>Consistent D-tap rhythm at realistic click speeds</li>
+            </ul>
+          </article>
+
+          <!-- Module 04 -->
+          <article class="module-card reveal" data-category="combos">
+            <div class="module-top">
+              <span class="module-index">MOD 04</span>
+              <span class="module-tag">Combos</span>
+            </div>
+            <h3 class="module-title">Anchors, Totems &amp; Double-Pops</h3>
+            <p class="module-desc">
+              Layer respawn anchors safely into crystal pressure, punish slow re-totems, and drain enemy inventories efficiently.
+            </p>
+            <div class="module-meta">
+              <span>8 Lessons</span>
+              <span class="meta-sep">•</span>
+              <span>58 min</span>
+            </div>
+            <button
+              type="button"
+              class="module-toggle"
+              aria-expanded="false"
+              aria-controls="mod-04-lessons"
+            >
+              <span>Inspect lessons</span>
+              <span class="toggle-icon" aria-hidden="true">+</span>
+            </button>
+            <ul class="lesson-list" id="mod-04-lessons" hidden>
+              <li>Single-charge anchor cycles with protective blocks</li>
+              <li>Double-pop setup after forcing an early panic totem</li>
+              <li>Fast F-key &amp; hover re-totem recovery drills</li>
+              <li>Clean inventory refilling mid-duel under pressure</li>
+            </ul>
+          </article>
+
+          <!-- Module 05 -->
+          <article class="module-card reveal" data-category="sense">
+            <div class="module-top">
+              <span class="module-index">MOD 05</span>
+              <span class="module-tag">Game Sense</span>
+            </div>
+            <h3 class="module-title">Ping Adaptation &amp; Fight Reads</h3>
+            <p class="module-desc">
+              Learn how high-ping and low-ping timing differ, how to read opponent panic swaps, and when to break pace.
+            </p>
+            <div class="module-meta">
+              <span>7 Lessons</span>
+              <span class="meta-sep">•</span>
+              <span>46 min</span>
+            </div>
+            <button
+              type="button"
+              class="module-toggle"
+              aria-expanded="false"
+              aria-controls="mod-05-lessons"
+            >
+              <span>Inspect lessons</span>
+              <span class="toggle-icon" aria-hidden="true">+</span>
+            </button>
+            <ul class="lesson-list" id="mod-05-lessons" hidden>
+              <li>Adjusting crystal click cadence for 20ms vs 120ms ping</li>
+              <li>Spotting defensive patterns: pearl backs &amp; hole turtling</li>
+              <li>Controlling center flat ground &amp; terrain denial</li>
+              <li>Managing tilt and decision speed in long FT5 sets</li>
+            </ul>
+          </article>
+
+          <!-- Module 06 -->
+          <article class="module-card reveal" data-category="sense">
+            <div class="module-top">
+              <span class="module-index">MOD 06</span>
+              <span class="module-tag">Game Sense</span>
+            </div>
+            <h3 class="module-title">VOD Reviews &amp; Daily Drill Plan</h3>
+            <p class="module-desc">
+              Watch 0x annotate real wins and losses frame by frame, then follow a structured 20-minute warm-up routine.
+            </p>
+            <div class="module-meta">
+              <span>6 Lessons</span>
+              <span class="meta-sep">•</span>
+              <span>52 min</span>
+            </div>
+            <button
+              type="button"
+              class="module-toggle"
+              aria-expanded="false"
+              aria-controls="mod-06-lessons"
+            >
+              <span>Inspect lessons</span>
+              <span class="toggle-icon" aria-hidden="true">+</span>
+            </button>
+            <ul class="lesson-list" id="mod-06-lessons" hidden>
+              <li>Annotated duel breakdowns: good vs greedy pops</li>
+              <li>Diagnosing your own replays in under 5 minutes</li>
+              <li>The 20-minute daily warm-up drill progression</li>
+              <li>Weekly improvement checkpoints &amp; practice goals</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- About 0x -->
+    <section class="section about-section" id="about" aria-labelledby="about-title">
+      <div class="container about-layout">
+        <div class="about-avatar-wrap reveal">
+          <div class="avatar-frame">
+            <img
+              src="assets/avatar-0x.jpg"
+              alt="Minimalist white and purple geometric avatar representing 0x"
+              class="avatar-img"
+              width="600"
+              height="600"
+              loading="lazy"
+            />
+          </div>
+          <div class="avatar-badge">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>COACH // 0x</span>
+          </div>
+        </div>
+
+        <div class="about-content reveal">
+          <span class="section-kicker">03 // INSTRUCTOR</span>
+          <h2 id="about-title" class="section-title">Meet 0x.</h2>
+          <p class="about-lead">
+            Most crystal PvP advice boils down to “click faster” or copying someone else’s messy montage.
+            I built <strong>0x crystal</strong> to give you the actual structure behind clean, repeatable wins.
+          </p>
+          <p class="about-body">
+            After thousands of duels testing keybinds, blast angles, anchor cycles, and ping timings, I stripped out every wasted motion.
+            Whether you’re trying to hit your first consistent hit-crystal or stop throwing winning endgames, every lesson focuses on one concrete habit you can drill right away.
+          </p>
+
+          <ul class="principles-grid">
+            <li class="principle-card">
+              <span class="principle-num">01</span>
+              <h3>Frame-accurate clarity</h3>
+              <p>Slow-motion breakdowns showing exact crosshairs, ticks, and hotbar presses.</p>
+            </li>
+            <li class="principle-card">
+              <span class="principle-num">02</span>
+              <h3>Repeatable drills</h3>
+              <p>Short solo &amp; bot warm-ups that build clean speed without burning you out.</p>
+            </li>
+            <li class="principle-card">
+              <span class="principle-num">03</span>
+              <h3>100% legit mechanics</h3>
+              <p>Zero macros, zero unfair tweaks — pure skill that holds up on any server.</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="section pricing-section" id="pricing" aria-labelledby="pricing-title">
+      <div class="container">
+        <div class="section-head section-head-center">
+          <span class="section-kicker">04 // ACCESS</span>
+          <h2 id="pricing-title" class="section-title">Simple one-time pricing.</h2>
+          <p class="section-desc">
+            No subscriptions. Pay once, own every module and future version update for life.
+          </p>
+        </div>
+
+        <div class="pricing-grid">
+          <!-- Tier 1: Core -->
+          <article class="plan-card reveal">
+            <div class="plan-header">
+              <span class="plan-code">TIER 01 // SELF-PACED</span>
+              <h3 class="plan-name">Core Blueprint</h3>
+              <div class="plan-price">
+                <span class="price-currency">$</span><span class="price-amount">29</span>
+                <span class="price-note">one-time</span>
+              </div>
+              <p class="plan-desc">
+                The complete video system, drill library, and combo reference sheets.
+              </p>
+            </div>
+
+            <ul class="plan-features">
+              <li>
+                <svg viewBox="0 0 16 16" width="16" height="16" fill="none" aria-hidden="true"><path d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="2"/></svg>
+                <span>All 6 modules (42 HD video lessons)</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 16 16" width="16" height="16" fill="none" aria-hidden="true"><path d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="2"/></svg>
+                <span>18 solo &amp; warm-up drill checklists</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 16 16" width="16" height="16" fill="none" aria-hidden="true"><path d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="2"/></svg>
+                <span>Keybind, HUD &amp; combo cheat sheet PDF</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 16 16" width="16" height="16" fill="none" aria-hidden="true"><path d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="2"/></svg>
+                <span>Lifetime access &amp; 1.21+ patch updates</span>
+              </li>
+            </ul>
+
+            <button
+              type="button"
+              class="btn btn-secondary btn-full"
+              data-open-modal
+              data-plan="core"
+            >
+              Get Core Blueprint
+            </button>
+          </article>
+
+          <!-- Tier 2: Pro -->
+          <article class="plan-card plan-card-featured reveal">
+            <div class="plan-ribbon">RECOMMENDED</div>
+            <div class="plan-header">
+              <span class="plan-code">TIER 02 // COACHED</span>
+              <h3 class="plan-name">Pro Coaching Bundle</h3>
+              <div class="plan-price">
+                <span class="price-currency">$</span><span class="price-amount">59</span>
+                <span class="price-note">one-time</span>
+              </div>
+              <p class="plan-desc">
+                Everything in Core plus direct feedback from 0x on your actual fights.
+              </p>
+            </div>
+
+            <ul class="plan-features">
+              <li>
+                <svg viewBox="0 0 16 16" width="16" height="16" fill="none" aria-hidden="true"><path d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="2"/></svg>
+                <span>Everything in Core Blueprint</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 16 16" width="16" height="16" fill="none" aria-hidden="true"><path d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="2"/></svg>
+                <span>1 personal VOD review annotated by 0x</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 16 16" width="16" height="16" fill="none" aria-hidden="true"><path d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="2"/></svg>
+                <span>Custom hotbar &amp; 2-week drill plan</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 16 16" width="16" height="16" fill="none" aria-hidden="true"><path d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="2"/></svg>
+                <span>Private Discord lounge &amp; Q&amp;A channel</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 16 16" width="16" height="16" fill="none" aria-hidden="true"><path d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="2"/></svg>
+                <span>Priority feedback on future updates</span>
+              </li>
+            </ul>
+
+            <button
+              type="button"
+              class="btn btn-light btn-full"
+              data-open-modal
+              data-plan="pro"
+            >
+              Get Pro Bundle
+            </button>
+          </article>
+        </div>
+
+        <p class="pricing-footnote">
+          Instant digital delivery after purchase. Checkout on this static site is a preview flow — no card is charged.
+        </p>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section faq-section" id="faq" aria-labelledby="faq-title">
+      <div class="container faq-container">
+        <div class="section-head section-head-center">
+          <span class="section-kicker">05 // FAQ</span>
+          <h2 id="faq-title" class="section-title">Common questions.</h2>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-1">
+              <span>Which version of Minecraft is this built for?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel" id="faq-1" hidden>
+              <p>
+                0x crystal is built for <strong>Minecraft Java Edition</strong> (1.20 through 1.21.x). All core crystal, anchor, movement, and totem concepts apply across modern crystal PvP tiers and servers.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-2">
+              <span>Do I need low ping to benefit from the course?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel" id="faq-2" hidden>
+              <p>
+                No. Module 05 specifically covers timing adjustments for low (&lt;40ms), mid (40–90ms), and high (90ms+) ping, so you stop dropping crystals trying to copy rhythms made for 15ms connections.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-3">
+              <span>Are macros, auto-totems, or unfair mods used?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel" id="faq-3" hidden>
+              <p>
+                Never. Every lesson uses standard vanilla-legal mechanics and clean client setup only. You’ll learn real timing and hotbar control that works everywhere.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-4">
+              <span>I’m pretty new to crystal PvP. Is it too advanced?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel" id="faq-4" hidden>
+              <p>
+                It starts from the ground up with keybinds, movement, and safe spacing in Modules 01–02 before layering hit-crystals, anchors, and double-pops in Modules 03–04.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-5">
+              <span>How does the personal VOD review work in Pro?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel" id="faq-5" hidden>
+              <p>
+                Submit a 3–8 minute fight clip (unlisted link). 0x sends back a timestamped breakdown flagging your top three leaks, hotbar fixes, and a custom 2-week drill focus.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom CTA Band -->
+    <section class="cta-band" aria-labelledby="cta-title">
+      <div class="container cta-band-inner">
+        <div>
+          <span class="cta-kicker">READY // NEXT MATCH</span>
+          <h2 id="cta-title" class="cta-title">Stop guessing. Start chaining clean pops.</h2>
+        </div>
+        <button
+          type="button"
+          class="btn btn-light"
+          data-open-modal
+          data-plan="pro"
+        >
+          <span>Enroll in 0x crystal</span>
+          <svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true">
+            <path d="M4 10H16M16 10L11 5M16 10L11 15" stroke="currentColor" stroke-width="2" stroke-linecap="square" />
+          </svg>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="#top" class="brand" aria-label="0x crystal home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 28 28" width="22" height="22" fill="none">
+              <path d="M14 2L25 14L14 26L3 14L14 2Z" stroke="currentColor" stroke-width="2" />
+              <path d="M14 7.5L19.5 14L14 20.5L8.5 14L14 7.5Z" fill="currentColor" />
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-tag">0x</span>
+            <span class="brand-name">crystal</span>
+          </span>
+        </a>
+        <p class="footer-tagline">Minimalist crystal PvP training for Minecraft Java.</p>
+      </div>
+
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="#drills">Combo Lab</a>
+        <a href="#curriculum">Curriculum</a>
+        <a href="#about">About 0x</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="footer-meta">
+        <p>&copy; 2026 0x crystal. Not affiliated with or endorsed by Mojang AB or Microsoft.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Preview Checkout Modal -->
+  <div class="modal-backdrop" id="enroll-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <div>
+          <span class="modal-kicker">PREVIEW CHECKOUT</span>
+          <h2 id="modal-title" class="modal-title">Enroll in 0x crystal</h2>
+        </div>
+        <button type="button" class="modal-close" id="modal-close" aria-label="Close enrollment dialog">
+          <svg viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true">
+            <path d="M5 5L15 15M15 5L5 15" stroke="currentColor" stroke-width="2" />
+          </svg>
+        </button>
+      </div>
+
+      <form class="modal-form" id="enroll-form">
+        <fieldset class="plan-picker">
+          <legend class="field-label">Select tier</legend>
+          <label class="picker-option">
+            <input type="radio" name="plan" value="core" />
+            <span class="picker-card">
+              <span class="picker-name">Core Blueprint</span>
+              <span class="picker-price">$29</span>
+            </span>
+          </label>
+          <label class="picker-option">
+            <input type="radio" name="plan" value="pro" checked />
+            <span class="picker-card">
+              <span class="picker-name">Pro Bundle</span>
+              <span class="picker-price">$59</span>
+            </span>
+          </label>
+        </fieldset>
+
+        <div class="form-field">
+          <label for="enroll-ign" class="field-label">Minecraft IGN (optional)</label>
+          <input type="text" id="enroll-ign" name="ign" placeholder="e.g. Notch" autocomplete="off" />
+        </div>
+
+        <div class="form-field">
+          <label for="enroll-email" class="field-label">Email for course access</label>
+          <input type="email" id="enroll-email" name="email" placeholder="you@example.com" required />
+        </div>
+
+        <p class="modal-disclaimer">
+          Demo preview only — submitting saves nothing externally and charges no payment.
+        </p>
+
+        <button type="submit" class="btn btn-primary btn-full" id="modal-submit-btn">
+          Confirm Preview — $59
+        </button>
+      </form>
+
+      <div class="modal-success" id="modal-success" hidden>
+        <div class="success-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="none">
+            <path d="M12 2L21 12L12 22L3 12L12 2Z" stroke="currentColor" stroke-width="2" />
+            <path d="M8.5 12L11 14.5L15.5 9.5" stroke="currentColor" stroke-width="2" />
+          </svg>
+        </div>
+        <h3>You’re locked in (preview).</h3>
+        <p id="success-message"></p>
+        <button type="button" class="btn btn-secondary btn-full" id="modal-done-btn">Back to site</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
